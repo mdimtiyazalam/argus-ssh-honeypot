@@ -1,0 +1,409 @@
+/* ========================================
+   1. Investigation Table Container
+   ======================================== */
+
+.investigation-table-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--border-color)
+        var(--background);
+}
+
+
+/* ========================================
+   2. Investigation Table
+   ======================================== */
+
+.investigation-table {
+    width: 100%;
+    min-width: max-content;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+    text-align: left;
+}
+
+.investigation-table th {
+    padding: 14px 12px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.investigation-table td {
+    padding: 14px 12px;
+
+    color: var(--text-primary);
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid var(--border-color);
+
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.investigation-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.investigation-table tbody tr:hover {
+    background: rgba(42, 157, 143, 0.07);
+}
+
+
+/* ========================================
+   3. Record Values
+   ======================================== */
+
+.investigation-table td:first-child {
+    font-variant-numeric: tabular-nums;
+}
+
+.investigation-table .severity-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 65px;
+
+    padding: 5px 8px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    border-radius: 6px;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   4. Empty State
+   ======================================== */
+
+.investigation-content .empty-state {
+    padding: 32px 20px;
+
+    background: var(--panel-background);
+
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-medium);
+
+    color: var(--text-secondary);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   5. Record Inspection Buttons
+   ======================================== */
+
+.investigation-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    background: rgba(42, 157, 143, 0.08);
+    color: var(--accent-green);
+
+    border: 1px solid rgba(42, 157, 143, 0.3);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.investigation-action:hover {
+    background: rgba(42, 157, 143, 0.18);
+    border-color: var(--accent-green);
+}
+
+.investigation-action:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   6. Investigation Filter Panel
+   ======================================== */
+
+.investigation-filters {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.investigation-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+
+    gap: 12px;
+}
+
+.investigation-filter-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.investigation-search-group {
+    flex: 2 1 240px;
+}
+
+.investigation-filter-label {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.4px;
+}
+
+
+/* ========================================
+   7. Search Input and Filter Select
+   ======================================== */
+
+.investigation-search,
+.investigation-filter-select {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: var(--background);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.investigation-search::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+.investigation-search:hover,
+.investigation-filter-select:hover {
+    border-color: var(--text-secondary);
+}
+
+.investigation-search:focus-visible,
+.investigation-filter-select:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+}
+
+.investigation-filter-select {
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.investigation-filter-select option {
+    background: var(--panel-background);
+    color: var(--text-primary);
+}
+
+
+/* ========================================
+   8. Filter Summary and Record Counter
+   ======================================== */
+
+.investigation-filter-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.investigation-record-count {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.investigation-record-count strong {
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+
+/* ========================================
+   9. Reset Filter Button
+   ======================================== */
+
+.investigation-reset {
+    min-height: 32px;
+
+    padding: 7px 14px;
+}
+
+.investigation-reset:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.investigation-reset:disabled:hover {
+    background: rgba(42, 157, 143, 0.08);
+    border-color: rgba(42, 157, 143, 0.3);
+}
+
+
+/* ========================================
+   10. Filtered Results
+   ======================================== */
+
+.investigation-results {
+    width: 100%;
+    min-width: 0;
+}
+
+.investigation-no-results {
+    padding: 36px 20px;
+
+    background: var(--panel-background);
+
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-medium);
+
+    text-align: center;
+}
+
+.investigation-no-results h3 {
+    margin: 0 0 8px;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.investigation-no-results p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   11. Responsive Layout
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .investigation-table {
+        min-width: max-content;
+    }
+
+    .investigation-table th,
+    .investigation-table td {
+        padding: 12px 10px;
+    }
+
+    .investigation-filters {
+        padding: 14px;
+    }
+
+    .investigation-search-group {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .investigation-filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .investigation-filter-group,
+    .investigation-search-group {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+
+/* ========================================
+   12. Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .investigation-action,
+    .investigation-search,
+    .investigation-filter-select {
+        transition: none;
+    }
+}

@@ -1,0 +1,241 @@
+
+/* ========================================
+   ARGUS - Source IP Investigation
+   ======================================== */
+
+
+/* 1. Source Identity */
+
+.source-detail-summary {
+    margin-bottom: 24px;
+}
+
+.source-detail-identity {
+    padding: 24px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(42, 157, 143, 0.12),
+        var(--panel-background)
+    );
+
+    border: 1px solid rgba(42, 157, 143, 0.25);
+    border-radius: var(--radius-medium);
+}
+
+.source-detail-address {
+    margin: 8px 0;
+
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 28px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 2. Source Investigation Panels */
+
+.source-detail-panel {
+    padding: 22px;
+    margin-bottom: 24px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+
+/* 3. Username Distribution */
+
+.source-distribution-item {
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.source-distribution-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.source-distribution-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.source-distribution-label {
+    min-width: 0;
+
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.source-distribution-count {
+    flex-shrink: 0;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 4. Distribution Progress Bars */
+
+.source-distribution-track {
+    width: 100%;
+    height: 8px;
+
+    background: var(--border-color);
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.source-distribution-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--deep-teal),
+        var(--accent-green)
+    );
+
+    border-radius: 20px;
+}
+
+.source-distribution-fill.source-privileged-user {
+    background: linear-gradient(
+        90deg,
+        var(--accent-orange),
+        var(--accent-gold)
+    );
+}
+
+.source-distribution-percentage {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 5. Alert Severity Distribution */
+
+.source-severity-row {
+    display: grid;
+
+    grid-template-columns:
+        100px minmax(0, 1fr) 70px;
+
+    align-items: center;
+
+    gap: 16px;
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.source-severity-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.source-severity-row .severity-badge {
+    justify-self: start;
+}
+
+.source-severity-count {
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.source-severity-row
+.source-distribution-percentage {
+    margin-top: 0;
+
+    text-align: right;
+}
+
+
+/* 6. Associated Security Records */
+
+.source-associated-section {
+    min-width: 0;
+
+    margin-bottom: 28px;
+}
+
+.source-associated-section:last-child {
+    margin-bottom: 0;
+}
+
+.source-associated-section
+.investigation-table-container {
+    margin-top: 14px;
+}
+
+.source-associated-section
+.investigation-table {
+    min-width: 540px;
+}
+
+.source-associated-section
+.investigation-table td {
+    font-size: 12px;
+}
+
+
+/* 7. Responsive Layout */
+
+@media (max-width: 540px) {
+
+    .source-detail-identity {
+        padding: 18px;
+    }
+
+    .source-detail-address {
+        font-size: 22px;
+    }
+
+    .source-detail-panel {
+        padding: 16px;
+    }
+
+    .source-severity-row {
+        grid-template-columns:
+            85px minmax(0, 1fr) 55px;
+
+        gap: 10px;
+    }
+
+    .source-distribution-label {
+        font-size: 12px;
+    }
+
+    .source-distribution-count {
+        font-size: 11px;
+    }
+}

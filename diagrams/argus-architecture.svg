@@ -1,0 +1,686 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1440"
+     height="1060"
+     viewBox="0 0 1440 1060">
+
+    <title>ARGUS System Architecture</title>
+
+    <desc>
+        SSH honeypot threat detection architecture
+        deployed within an isolated VMware lab.
+    </desc>
+
+    <defs>
+
+        <!-- Arrow markers -->
+
+        <marker id="arrow-teal"
+                markerWidth="10"
+                markerHeight="10"
+                refX="9"
+                refY="5"
+                orient="auto">
+
+            <path d="M0,0 L10,5 L0,10 Z"
+                  fill="#2A9D8F"/>
+
+        </marker>
+
+        <marker id="arrow-red"
+                markerWidth="10"
+                markerHeight="10"
+                refX="9"
+                refY="5"
+                orient="auto">
+
+            <path d="M0,0 L10,5 L0,10 Z"
+                  fill="#EF4444"/>
+
+        </marker>
+
+        <marker id="arrow-gold"
+                markerWidth="10"
+                markerHeight="10"
+                refX="9"
+                refY="5"
+                orient="auto">
+
+            <path d="M0,0 L10,5 L0,10 Z"
+                  fill="#E9C46A"/>
+
+        </marker>
+
+        <!-- Shared visual styles -->
+
+        <style>
+
+            text {
+                font-family: -apple-system,
+                             BlinkMacSystemFont,
+                             "Segoe UI",
+                             Arial,
+                             sans-serif;
+            }
+
+            .title {
+                font-size: 38px;
+                font-weight: 700;
+                fill: #FAF3E0;
+                letter-spacing: 4px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+                fill: #B0BAC8;
+            }
+
+            .section-label {
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: 2px;
+                fill: #2A9D8F;
+            }
+
+            .card {
+                fill: #202A35;
+                stroke: #344653;
+                stroke-width: 1.5;
+            }
+
+            .card-title {
+                font-size: 20px;
+                font-weight: 600;
+                fill: #FAF3E0;
+            }
+
+            .card-text {
+                font-size: 14px;
+                fill: #B0BAC8;
+            }
+
+            .file {
+                font-family: Consolas, monospace;
+                font-size: 13px;
+                fill: #70C9BC;
+            }
+
+            .flow-label {
+                font-size: 12px;
+                fill: #B0BAC8;
+            }
+
+            .flow {
+                fill: none;
+                stroke: #2A9D8F;
+                stroke-width: 2;
+                marker-end: url(#arrow-teal);
+            }
+
+            .traffic {
+                fill: none;
+                stroke: #EF4444;
+                stroke-width: 2;
+                marker-end: url(#arrow-red);
+            }
+
+            .batch {
+                fill: none;
+                stroke: #E9C46A;
+                stroke-width: 2;
+                stroke-dasharray: 7 5;
+                marker-end: url(#arrow-gold);
+            }
+
+        </style>
+
+    </defs>
+
+
+    <!-- 1. Background -->
+
+    <rect width="1440"
+          height="1060"
+          rx="24"
+          fill="#1A1F2B"/>
+
+
+    <!-- 2. Header -->
+
+    <rect x="40"
+          y="35"
+          width="5"
+          height="65"
+          rx="2"
+          fill="#EF4444"/>
+
+    <text x="65" y="65" class="title">
+        ARGUS
+    </text>
+
+    <text x="65" y="94" class="subtitle">
+        SSH Honeypot Threat Detection — System Architecture
+    </text>
+
+    <rect x="1100"
+          y="42"
+          width="300"
+          height="40"
+          rx="20"
+          fill="#202A35"
+          stroke="#344653"/>
+
+    <text x="1250"
+          y="67"
+          text-anchor="middle"
+          class="card-text">
+        ISOLATED LAB ENVIRONMENT
+    </text>
+
+
+    <!-- 3. Network boundary -->
+
+    <rect x="40"
+          y="135"
+          width="1360"
+          height="805"
+          rx="20"
+          fill="none"
+          stroke="#344653"
+          stroke-width="2"
+          stroke-dasharray="8 6"/>
+
+    <text x="65"
+          y="166"
+          class="section-label">
+        VMWARE HOST-ONLY NETWORK
+    </text>
+
+    <text x="1375"
+          y="166"
+          text-anchor="end"
+          class="card-text">
+        192.168.195.0/24
+    </text>
+
+
+    <!-- 4. Kali Linux client -->
+
+    <rect x="65"
+          y="210"
+          width="255"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <rect x="65"
+          y="230"
+          width="4"
+          height="110"
+          rx="2"
+          fill="#EF4444"/>
+
+    <text x="85" y="242" class="section-label"
+          style="fill:#EF4444">
+        LAB CLIENT
+    </text>
+
+    <text x="85" y="273" class="card-title">
+        Kali Linux
+    </text>
+
+    <text x="85" y="299" class="file">
+        192.168.195.131
+    </text>
+
+    <text x="85" y="324" class="card-text">
+        Simulated SSH activity
+    </text>
+
+    <text x="85" y="344" class="card-text">
+        Controlled security testing
+    </text>
+
+
+    <!-- 5. Windows management host -->
+
+    <rect x="65"
+          y="410"
+          width="255"
+          height="155"
+          rx="16"
+          class="card"/>
+
+    <text x="85" y="442" class="section-label">
+        MANAGEMENT HOST
+    </text>
+
+    <text x="85" y="473" class="card-title">
+        Windows Host
+    </text>
+
+    <text x="85" y="499" class="file">
+        192.168.195.1
+    </text>
+
+    <text x="85" y="524" class="card-text">
+        VS Code Remote SSH
+    </text>
+
+    <text x="85" y="544" class="card-text">
+        Dashboard port forwarding
+    </text>
+
+
+    <!-- 6. Ubuntu Server boundary -->
+
+    <rect x="405"
+          y="190"
+          width="970"
+          height="725"
+          rx="20"
+          fill="#151922"
+          stroke="#344653"
+          stroke-width="2"/>
+
+    <text x="430" y="220" class="section-label">
+        UBUNTU SERVER
+    </text>
+
+    <text x="1350"
+          y="220"
+          text-anchor="end"
+          class="file">
+        192.168.195.130
+    </text>
+
+
+    <!-- 7. UFW Firewall -->
+
+    <rect x="430"
+          y="245"
+          width="920"
+          height="90"
+          rx="14"
+          class="card"/>
+
+    <text x="450" y="273" class="card-title">
+        UFW Firewall
+    </text>
+
+    <text x="450" y="297" class="card-text">
+        Default deny incoming connections
+    </text>
+
+    <text x="450" y="317" class="card-text">
+        Kali: TCP 2222 | Windows host: TCP 22
+    </text>
+
+    <rect x="1160"
+          y="267"
+          width="165"
+          height="35"
+          rx="17"
+          fill="#193B37"/>
+
+    <text x="1242"
+          y="289"
+          text-anchor="middle"
+          class="file">
+        ACCESS CONTROL
+    </text>
+
+
+    <!-- 8. SSH traffic -->
+
+    <path d="M320 285 H430"
+          class="traffic"/>
+
+    <text x="375"
+          y="274"
+          text-anchor="middle"
+          class="flow-label">
+        TCP 2222
+    </text>
+
+
+    <!-- Management SSH -->
+
+    <path d="M320 480 H370 V315 H430"
+          class="flow"/>
+
+    <text x="345"
+          y="468"
+          text-anchor="middle"
+          class="flow-label">
+        TCP 22
+    </text>
+
+
+    <!-- 9. Honeypot -->
+
+    <rect x="430"
+          y="385"
+          width="285"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="450" y="415" class="section-label">
+        COLLECTION
+    </text>
+
+    <text x="450" y="445" class="card-title">
+        SSH Honeypot
+    </text>
+
+    <text x="450" y="470" class="file">
+        honeypot/ssh_server.py
+    </text>
+
+    <text x="450" y="493" class="card-text">
+        Python Socket + Paramiko
+    </text>
+
+    <text x="450" y="515" class="card-text">
+        Rejects all authentication
+    </text>
+
+    <path d="M572 335 V385"
+          class="traffic"/>
+
+    <text x="585" y="365" class="flow-label">
+        SSH traffic
+    </text>
+
+
+    <!-- 10. Event logger -->
+
+    <rect x="750"
+          y="385"
+          width="285"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="770" y="415" class="section-label">
+        LOGGING
+    </text>
+
+    <text x="770" y="445" class="card-title">
+        Event Logger
+    </text>
+
+    <text x="770" y="470" class="file">
+        honeypot/event_logger.py
+    </text>
+
+    <text x="770" y="493" class="card-text">
+        Structured security events
+    </text>
+
+    <text x="770" y="515" class="card-text">
+        Session IDs and UTC timestamps
+    </text>
+
+    <path d="M715 460 H750"
+          class="flow"/>
+
+
+    <!-- 11. Event storage -->
+
+    <rect x="1070"
+          y="385"
+          width="280"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="1090" y="415" class="section-label">
+        EVENT STORAGE
+    </text>
+
+    <text x="1090" y="445" class="card-title">
+        Security Events
+    </text>
+
+    <text x="1090" y="470" class="file">
+        logs/events.jsonl
+    </text>
+
+    <text x="1090" y="493" class="card-text">
+        Append-based event recording
+    </text>
+
+    <text x="1090" y="515" class="card-text">
+        No password storage
+    </text>
+
+    <path d="M1035 460 H1070"
+          class="flow"/>
+
+
+    <!-- 12. Detection engine -->
+
+    <rect x="1070"
+          y="605"
+          width="280"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="1090"
+          y="635"
+          class="section-label"
+          style="fill:#E9C46A">
+        BATCH ANALYSIS
+    </text>
+
+    <text x="1090" y="665" class="card-title">
+        Detection Engine
+    </text>
+
+    <text x="1090" y="690" class="file">
+        detection/detection_engine.py
+    </text>
+
+    <text x="1090" y="713" class="file">
+        detection/rules.py
+    </text>
+
+    <text x="1090" y="735" class="card-text">
+        Manually triggered analysis
+    </text>
+
+    <path d="M1210 535 V605"
+          class="batch"/>
+
+    <text x="1222" y="575" class="flow-label">
+        Read events
+    </text>
+
+
+    <!-- 13. Alert storage -->
+
+    <rect x="750"
+          y="605"
+          width="285"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="770"
+          y="635"
+          class="section-label"
+          style="fill:#E9C46A">
+        ALERT STORAGE
+    </text>
+
+    <text x="770" y="665" class="card-title">
+        Detection Alerts
+    </text>
+
+    <text x="770" y="690" class="file">
+        logs/alerts.jsonl
+    </text>
+
+    <text x="770" y="713" class="card-text">
+        SSH-001 | SSH-002 | SSH-003
+    </text>
+
+    <text x="770" y="735" class="card-text">
+        Severity and detection evidence
+    </text>
+
+    <path d="M1070 680 H1035"
+          class="batch"/>
+
+
+    <!-- 14. Flask backend -->
+
+    <rect x="430"
+          y="605"
+          width="285"
+          height="150"
+          rx="16"
+          class="card"/>
+
+    <text x="450" y="635" class="section-label">
+        DATA PROCESSING
+    </text>
+
+    <text x="450" y="665" class="card-title">
+        Flask Backend
+    </text>
+
+    <text x="450" y="690" class="file">
+        dashboard/app.py
+    </text>
+
+    <text x="450" y="713" class="file">
+        dashboard/data_loader.py
+    </text>
+
+    <text x="450" y="735" class="file">
+        dashboard/investigation.py
+    </text>
+
+    <path d="M750 680 H715"
+          class="flow"/>
+
+
+    <!-- Event data to backend -->
+
+    <path d="M1140 535 V570 H572 V605"
+          class="flow"/>
+
+    <text x="850"
+          y="560"
+          text-anchor="middle"
+          class="flow-label">
+        Read recorded security events
+    </text>
+
+
+    <!-- 15. ARGUS frontend -->
+
+    <rect x="430"
+          y="805"
+          width="920"
+          height="85"
+          rx="16"
+          class="card"/>
+
+    <rect x="430"
+          y="820"
+          width="4"
+          height="55"
+          rx="2"
+          fill="#2A9D8F"/>
+
+    <text x="450" y="834" class="card-title">
+        ARGUS Investigation Dashboard
+    </text>
+
+    <text x="450" y="859" class="card-text">
+        Metrics | Activity timeline | Alerts | Session and source investigation
+    </text>
+
+    <text x="450" y="879" class="file">
+        HTML · CSS · JavaScript · Flask APIs
+    </text>
+
+    <text x="1325"
+          y="834"
+          text-anchor="end"
+          class="file">
+        127.0.0.1:5000
+    </text>
+
+    <path d="M572 755 V805"
+          class="flow"/>
+
+    <text x="585" y="785" class="flow-label">
+        HTML / JSON APIs
+    </text>
+
+
+    <!-- 16. Dashboard access -->
+
+    <path d="M192 565 V847 H430"
+          class="flow"/>
+
+    <text x="207" y="815" class="flow-label">
+        SSH port forwarding
+    </text>
+
+    <text x="207" y="832" class="flow-label">
+        Local dashboard access
+    </text>
+
+
+    <!-- 17. Legend -->
+
+    <path d="M65 975 H115"
+          class="traffic"/>
+
+    <text x="130" y="980" class="card-text">
+        Simulated SSH traffic
+    </text>
+
+    <path d="M395 975 H445"
+          class="flow"/>
+
+    <text x="460" y="980" class="card-text">
+        Data and management flow
+    </text>
+
+    <path d="M780 975 H830"
+          class="batch"/>
+
+    <text x="845" y="980" class="card-text">
+        Batch detection flow
+    </text>
+
+
+    <!-- 18. Footer -->
+
+    <line x1="40"
+          y1="1005"
+          x2="1400"
+          y2="1005"
+          stroke="#344653"/>
+
+    <text x="65"
+          y="1035"
+          class="card-text">
+        ARGUS — Observe. Detect. Analyse.
+    </text>
+
+    <text x="1375"
+          y="1035"
+          text-anchor="end"
+          class="card-text">
+        Cybersecurity Portfolio Project | Isolated Lab
+    </text>
+
+</svg>

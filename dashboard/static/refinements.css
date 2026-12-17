@@ -1,0 +1,306 @@
+/* ========================================
+   ARGUS — UI Refinements
+   Typography, readability and navigation
+   ======================================== */
+
+
+/* 1. Refined Design Tokens */
+
+:root {
+    --text-secondary: #B0BAC8;
+
+    --font-system:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        system-ui,
+        sans-serif;
+
+    --font-mono:
+        ui-monospace,
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+}
+
+
+/* 2. Global Typography */
+
+body {
+    font-family: var(--font-system);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* 3. Dashboard Headings */
+
+.panel-header h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.panel-header p {
+    font-size: 13px;
+}
+
+
+/* 4. Security Metrics */
+
+.metric-label {
+    font-size: 14px;
+}
+
+.metric-description,
+.secondary-label {
+    font-size: 13px;
+}
+
+
+/* 5. Chart Readability */
+
+.legend-item,
+.donut-label {
+    font-size: 13px;
+}
+
+.chart-note,
+.severity-percentage {
+    font-size: 12px;
+}
+
+.severity-name {
+    font-size: 14px;
+}
+
+
+/* 6. Detection Rule Readability */
+
+.rule-id {
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.rule-name,
+.rule-count {
+    font-size: 13px;
+}
+
+.rule-percentage {
+    font-size: 12px;
+}
+
+
+/* 7. Source IP and Username Analysis */
+
+.source-address,
+.username-name {
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.source-count span,
+.username-count span {
+    font-size: 12px;
+}
+
+.source-percentage,
+.username-percentage {
+    font-size: 12px;
+}
+
+.rule-summary,
+.source-summary,
+.username-summary {
+    font-size: 13px;
+}
+
+
+/* 8. Recent Alerts Table */
+
+.alerts-table {
+    font-size: 14px;
+}
+
+.alerts-table th {
+    font-size: 12px;
+}
+
+.alert-timestamp {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.alert-rule-id {
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.alert-rule-name {
+    font-size: 13px;
+}
+
+.alert-source,
+.alert-window {
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.severity-badge {
+    font-size: 11px;
+}
+
+.alerts-summary {
+    font-size: 12px;
+}
+
+
+/* 9. Sidebar Navigation States */
+
+/* Hover state for inactive links */
+
+.nav-link:not(.active):not([aria-current="location"]):hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    border-left-color: transparent;
+}
+
+
+/* Keyboard focus for inactive links */
+
+.nav-link:not(.active):not([aria-current="location"]):focus-visible {
+    background: transparent;
+    color: var(--text-primary);
+    border-left-color: transparent;
+
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 2px;
+}
+
+
+/* Currently active dashboard section */
+
+.nav-link.active,
+.nav-link[aria-current="location"] {
+    background: rgba(42, 157, 143, 0.12);
+    color: var(--text-primary);
+    border-left-color: var(--accent-green);
+    font-weight: 600;
+}
+
+
+/* Keyboard focus on the active section */
+
+.nav-link.active:focus-visible,
+.nav-link[aria-current="location"]:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 2px;
+}
+
+
+/* 10. Footer Readability */
+
+.dashboard-footer {
+    font-size: 13px;
+}
+
+.footer-note {
+    font-size: 12px;
+}
+
+.sidebar-footer {
+    font-size: 13px;
+}
+
+
+/* 11. Data Freshness Indicator */
+
+.dashboard-header .data-freshness {
+    position: absolute;
+    top: 76px;
+    right: 32px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+
+    text-align: right;
+}
+
+.data-freshness span {
+    color: var(--text-primary);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 12. Responsive Refinements */
+
+@media (max-width: 1440px) {
+
+    .dashboard-header .data-freshness {
+        right: 24px;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .nav-link:not(.active):not([aria-current="location"]):hover,
+    .nav-link:not(.active):not([aria-current="location"]):focus-visible {
+        border-bottom-color: transparent;
+    }
+
+    .nav-link.active,
+    .nav-link[aria-current="location"] {
+        border-bottom-color: var(--accent-green);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-header .data-freshness {
+        position: static;
+        margin-top: 10px;
+        text-align: left;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+    .metric-label {
+        font-size: 13px;
+    }
+
+    .metric-description {
+        font-size: 12px;
+    }
+
+    .dashboard-header .data-freshness,
+    .data-freshness span {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ========================================
+   END OF UI REFINEMENTS
+   ======================================== */

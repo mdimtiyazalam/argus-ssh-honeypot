@@ -1,0 +1,63 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Testing and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SSH host keys and private keys
+keys/
+*.pem
+*.key
+ssh_host_*
+
+# Runtime logs and captured sessions
+logs/
+*.log
+sessions/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Network captures
+*.pcap
+*.pcapng
+
+# Local configuration
+config/local.*
+
+# Temporary development archives
+/dashboard/ARGUS-alerts.zip
+
+# Development dependency inventories
+/dependency-inventory*.txt
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Editor configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

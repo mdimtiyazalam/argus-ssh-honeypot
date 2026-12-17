@@ -1,0 +1,302 @@
+
+/* ========================================
+   1. Layout Stability
+   ======================================== */
+
+html {
+    scrollbar-gutter: stable;
+}
+
+
+/* ========================================
+   2. Interactive Metric Cards
+   ======================================== */
+
+.investigation-trigger {
+    position: relative;
+    cursor: pointer;
+
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.investigation-trigger:hover {
+    transform: none;
+    border-color: var(--accent-green);
+}
+
+.investigation-trigger:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 4px;
+}
+
+.investigation-trigger::after {
+    content: "\2197";
+
+    position: absolute;
+    top: 14px;
+    right: 16px;
+
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+
+    pointer-events: none;
+
+    transition: color 0.15s ease;
+}
+
+.investigation-trigger:hover::after {
+    color: var(--accent-green);
+}
+
+.metric-card.investigation-trigger .metric-label {
+    padding-right: 24px;
+}
+
+.alert-card.investigation-trigger:hover {
+    border-color: var(--accent-red);
+}
+
+.alert-card.investigation-trigger:hover::after {
+    color: var(--accent-red);
+}
+
+
+/* ========================================
+   3. Secondary Metric Cards
+   ======================================== */
+
+.secondary-card.investigation-trigger {
+    padding-right: 48px;
+}
+
+.secondary-card.investigation-trigger::after {
+    top: 50%;
+    right: 16px;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+}
+
+.secondary-card.investigation-trigger
+.secondary-value {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   4. Investigation Drawer
+   ======================================== */
+
+.investigation-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+
+    width: min(900px, 92vw);
+    max-width: 100vw;
+
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--background);
+    color: var(--text-primary);
+
+    border: none;
+    border-left: 1px solid var(--border-color);
+
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.3);
+
+    overflow: hidden;
+}
+
+.investigation-drawer[open] {
+    display: flex;
+    flex-direction: column;
+
+    animation: drawer-slide-in
+        0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.investigation-drawer::backdrop {
+    background: rgba(8, 12, 18, 0.65);
+}
+
+
+/* ========================================
+   5. Drawer Header
+   ======================================== */
+
+.investigation-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 28px;
+
+    background: var(--panel-background);
+    border-bottom: 1px solid var(--border-color);
+
+    flex-shrink: 0;
+}
+
+.investigation-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--accent-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.investigation-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text-primary);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.investigation-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   6. Close Button
+   ======================================== */
+
+.investigation-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.investigation-close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+.investigation-close:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   7. Investigation Content
+   ======================================== */
+
+.investigation-content {
+    flex: 1;
+    min-height: 0;
+
+    padding: 28px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--border-color)
+        var(--background);
+}
+
+html:has(.investigation-drawer[open]) {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   8. Drawer Animation
+   ======================================== */
+
+@keyframes drawer-slide-in {
+
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* ========================================
+   9. Responsive Layout
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .investigation-drawer {
+        width: 100vw;
+        border-left: none;
+    }
+
+    .investigation-header {
+        padding: 20px;
+    }
+
+    .investigation-header h2 {
+        font-size: 22px;
+    }
+
+    .investigation-content {
+        padding: 20px;
+    }
+}
+
+
+/* ========================================
+   10. Reduced Motion Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .investigation-drawer[open] {
+        animation: none;
+    }
+
+    .investigation-trigger,
+    .investigation-trigger::after,
+    .investigation-close {
+        transition: none;
+    }
+}

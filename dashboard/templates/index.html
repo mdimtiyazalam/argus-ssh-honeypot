@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ARGUS | SSH Threat Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='investigation.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='investigation-records.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='session-inspection.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='source-inspection.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='alert-inspection.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='refinements.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <svg class="brand-logo"
+                 viewBox="0 0 120 90"
+                 fill="none"
+                 aria-hidden="true">
+
+                <path d="M8 24 V8 H26 M94 8 H112 V24
+                         M8 66 V82 H26 M94 82 H112 V66"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <path d="M14 45 Q60 -9 106 45 Q60 99 14 45 Z"
+                      stroke="currentColor"
+                      stroke-width="3"/>
+
+                <circle cx="60" cy="45" r="19"
+                        stroke="currentColor"
+                        stroke-width="2.5"/>
+
+                <circle cx="60" cy="45" r="9"
+                        fill="currentColor"/>
+
+            </svg>
+
+            <span class="brand-name">ARGUS</span>
+
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Dashboard navigation">
+
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#activity" class="nav-link">Activity</a>
+            <a href="#severity" class="nav-link">Severity</a>
+            <a href="#detections" class="nav-link">Detections</a>
+            <a href="#sources" class="nav-link">Source IPs</a>
+            <a href="#usernames" class="nav-link">Usernames</a>
+            <a href="#alerts" class="nav-link">Recent Alerts</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Isolated Lab
+        </div>
+
+    </aside>
+
+
+    <!-- Dashboard Header -->
+
+    <header class="dashboard-header">
+
+        <h1>ARGUS</h1>
+
+        <p>SSH Threat Monitoring Dashboard</p>
+
+        <span class="environment-label">
+            Isolated Lab Environment
+        </span>
+
+
+        <p class="data-freshness">
+            Data loaded:
+            <span>{{ data_loaded_at }}</span>
+        </p>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- Security Overview -->
+
+        <section class="overview" id="overview">
+
+            <h2>Security Overview</h2>
+
+            <p>
+                Analysis of recorded SSH activity
+                and detection alerts.
+            </p>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card"
+                         data-investigation="connections">
+
+                    <span class="metric-label">
+                        Total Connections
+                    </span>
+
+                    <h3 class="metric-value">
+                        {{ statistics.total_connections }}
+                    </h3>
+
+                    <p class="metric-description">
+                        Recorded SSH connections
+                    </p>
+
+                </article>
+
+
+                <article class="metric-card"
+                         data-investigation="authentications">
+
+                    <span class="metric-label">
+                        Failed Authentications
+                    </span>
+
+                    <h3 class="metric-value">
+                        {{ statistics.failed_authentications }}
+                    </h3>
+
+                    <p class="metric-description">
+                        Rejected login attempts
+                    </p>
+
+                </article>
+
+
+                <article class="metric-card alert-card"
+                         data-investigation="alerts">
+
+                    <span class="metric-label">
+                        Threat Alerts
+                    </span>
+
+                    <h3 class="metric-value">
+                        {{ statistics.total_alerts }}
+                    </h3>
+
+                    <p class="metric-description">
+                        Generated detection alerts
+                    </p>
+
+                </article>
+
+
+                <article class="metric-card"
+                         data-investigation="sources">
+
+                    <span class="metric-label">
+                        Unique Source IPs
+                    </span>
+
+                    <h3 class="metric-value">
+                        {{ statistics.unique_source_ips }}
+                    </h3>
+
+                    <p class="metric-description">
+                        Distinct source addresses
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Secondary Metrics -->
+
+            <div class="secondary-metrics">
+
+                <div class="secondary-card"
+                     data-investigation="events">
+
+                    <span class="secondary-label">
+                        Total Events
+                    </span>
+
+                    <strong class="secondary-value">
+                        {{ statistics.total_events }}
+                    </strong>
+
+                </div>
+
+
+                <div class="secondary-card"
+                     data-investigation="errors">
+
+                    <span class="secondary-label">
+                        Connection Errors
+                    </span>
+
+                    <strong class="secondary-value">
+                        {{ statistics.connection_errors }}
+                    </strong>
+
+                </div>
+
+
+                <div class="secondary-card"
+                     data-investigation="closures">
+
+                    <span class="secondary-label">
+                        Closed Connections
+                    </span>
+
+                    <strong class="secondary-value">
+                        {{ statistics.closed_connections }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SSH Activity Timeline -->
+
+        <section class="dashboard-panel" id="activity">
+
+            <div class="panel-header">
+
+                <h2>SSH Activity Timeline</h2>
+
+                <p>Hourly recorded activity (UTC)</p>
+
+            </div>
+
+            <div class="chart-legend">
+
+                <span class="legend-item">
+                    <span class="legend-dot connections-dot"></span>
+                    Connections
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-dot failures-dot"></span>
+                    Auth Failures
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-dot alerts-dot"></span>
+                    Alerts
+                </span>
+
+            </div>
+
+            <div class="chart-container"
+                 id="activity-chart">
+            </div>
+
+            <script type="application/json" id="timeline-data">
+                {{ statistics.activity_timeline | tojson }}
+            </script>
+
+            <p class="chart-note">
+                Periods without recorded activity do not
+                necessarily indicate server uptime.
+            </p>
+
+        </section>
+
+
+        <!-- Alert Severity -->
+
+        <section class="dashboard-panel" id="severity">
+
+            <div class="panel-header">
+                <h2>Alert Severity</h2>
+                <p>Detection alert distribution</p>
+            </div>
+
+            {% set total = statistics.total_alerts %}
+            {% set severity = statistics.severity_distribution %}
+
+            {% set critical = (severity.CRITICAL / total * 100) if total else 0 %}
+            {% set high = (severity.HIGH / total * 100) if total else 0 %}
+            {% set medium = (severity.MEDIUM / total * 100) if total else 0 %}
+            {% set low = (severity.LOW / total * 100) if total else 0 %}
+
+            <div class="severity-layout">
+
+                <div class="severity-donut {% if not total %}empty-donut{% endif %}"
+                     style="--critical-end: {{ critical }}%;
+                            --high-end: {{ critical + high }}%;
+                            --medium-end: {{ critical + high + medium }}%;"
+                     aria-hidden="true">
+
+                    <div class="donut-center">
+
+                        <strong class="donut-value">
+                            {{ total }}
+                        </strong>
+
+                        <span class="donut-label">
+                            Total Alerts
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="severity-legend">
+
+                    {% for level, count in severity.items() %}
+
+                    <div class="severity-row">
+
+                        <span class="severity-dot severity-{{ level | lower }}">
+                        </span>
+
+                        <div class="severity-info">
+
+                            <span class="severity-name">
+                                {{ level | title }}
+                            </span>
+
+                            <span class="severity-percentage">
+                                {{ (count / total * 100) | round(1) if total else 0 }}%
+                            </span>
+
+                        </div>
+
+                        <strong class="severity-count">
+                            {{ count }}
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% if not total %}
+
+            <p class="chart-note">
+                No detection alerts recorded.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Detection Rules -->
+
+        <section class="dashboard-panel" id="detections">
+
+            <div class="panel-header">
+                <h2>Detection Rules</h2>
+                <p>Alerts generated by each rule</p>
+            </div>
+
+            {% set rule_names = {
+                "SSH-001": "Repeated SSH authentication failures",
+                "SSH-002": "Multiple SSH username attempts",
+                "SSH-003": "Rapid SSH connection attempts"
+            } %}
+
+            {% set rule_counts = statistics.rule_distribution %}
+
+            <div class="rule-list">
+
+                {% for rule_id, count in rule_counts.items() %}
+
+                {% set percentage = (count / total * 100) if total else 0 %}
+
+                <div class="rule-item">
+
+                    <div class="rule-header">
+
+                        <span class="rule-id">
+                            {{ rule_id }}
+                        </span>
+
+                        <strong class="rule-count">
+                            {{ count }}
+                            {{ "alert" if count == 1 else "alerts" }}
+                        </strong>
+
+                    </div>
+
+                    <p class="rule-name">
+                        {{ rule_names.get(rule_id, rule_id) }}
+                    </p>
+
+                    <div class="rule-progress-track"
+                         aria-hidden="true">
+
+                        <div class="rule-progress-fill {% if rule_id == 'SSH-001' %}high-rule{% endif %}"
+                             style="width: {{ percentage }}%;">
+                        </div>
+
+                    </div>
+
+                    <span class="rule-percentage">
+                        {{ percentage | round(1) }}%
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="rule-summary">
+
+                <span>Configured detection rules</span>
+
+                <strong>{{ rule_counts | length }}</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Top Source IPs -->
+
+        <section class="dashboard-panel" id="sources">
+
+            <div class="panel-header">
+                <h2>Top Source IPs</h2>
+                <p>Ranked by connection count</p>
+            </div>
+
+            {% set total_connections = statistics.total_connections %}
+
+            <div class="source-list">
+
+                {% for source_ip, count in statistics.top_source_ips %}
+
+                {% set share = (count / total_connections * 100) if total_connections else 0 %}
+
+                <div class="source-item">
+
+                    <div class="source-header">
+
+                        <div class="source-info">
+
+                            <span class="source-rank">
+                                #{{ loop.index }}
+                            </span>
+
+                            <strong class="source-address">
+                                {{ source_ip }}
+                            </strong>
+
+                        </div>
+
+                        <div class="source-count">
+                            <strong>{{ count }}</strong>
+                            <span>Connections</span>
+                        </div>
+
+                    </div>
+
+                    <div class="source-progress-track"
+                         aria-hidden="true">
+
+                        <div class="source-progress-fill"
+                             style="width: {{ share }}%;">
+                        </div>
+
+                    </div>
+
+                    <span class="source-percentage">
+                        {{ share | round(1) }}% of recorded connections
+                    </span>
+
+                </div>
+
+                {% else %}
+
+                <p class="empty-state">
+                    No source connections recorded.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="source-summary">
+
+                <span>Unique source IPs</span>
+
+                <strong>
+                    {{ statistics.unique_source_ips }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Targeted Usernames -->
+
+        <section class="dashboard-panel" id="usernames">
+
+            <div class="panel-header">
+
+                <h2>Targeted Usernames</h2>
+
+                <p>Ranked by failed authentication attempts</p>
+
+            </div>
+
+            {% set total_failures = statistics.failed_authentications %}
+
+            <div class="username-list">
+
+                {% for username, count in statistics.top_usernames %}
+
+                {% set share = (count / total_failures * 100) if total_failures else 0 %}
+
+                <div class="username-item">
+
+                    <div class="username-header">
+
+                        <div class="username-info">
+
+                            <span class="username-rank">
+                                #{{ loop.index }}
+                            </span>
+
+                            <strong class="username-name">
+                                {{ username if username else "(empty username)" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="username-count">
+                            <strong>{{ count }}</strong>
+                            <span>Attempts</span>
+                        </div>
+
+                    </div>
+
+                    <div class="username-progress-track"
+                         aria-hidden="true">
+
+                        <div class="username-progress-fill {% if username == 'root' %}privileged-user{% endif %}"
+                             style="width: {{ share }}%;">
+                        </div>
+
+                    </div>
+
+                    <span class="username-percentage">
+                        {{ share | round(1) }}% of failed authentications
+                    </span>
+
+                </div>
+
+                {% else %}
+
+                <p class="empty-state">
+                    No failed authentication attempts recorded.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="username-summary">
+
+                <span>Total failed authentications</span>
+
+                <strong>
+                    {{ total_failures }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Alerts -->
+
+        <section class="dashboard-panel" id="alerts">
+
+            <div class="panel-header">
+                <h2>Recent Alerts</h2>
+                <p>Latest generated detection alerts</p>
+            </div>
+
+            <div class="table-container">
+
+                <table class="alerts-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Rule</th>
+                            <th>Severity</th>
+                            <th>Source IP</th>
+                            <th>Events</th>
+                            <th>Window</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for alert in statistics.recent_alerts %}
+
+                        <tr>
+
+                            <td class="alert-timestamp">
+                                {{ alert.timestamp }}
+                            </td>
+
+                            <td class="alert-rule">
+
+                                <span class="alert-rule-id">
+                                    {{ alert.rule_id }}
+                                </span>
+
+                                <span class="alert-rule-name">
+                                    {{ alert.rule_name }}
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="severity-badge severity-{{ alert.severity | lower }}">
+                                    {{ alert.severity }}
+                                </span>
+
+                            </td>
+
+                            <td class="alert-source">
+                                {{ alert.source_ip }}
+                            </td>
+
+                            <td class="alert-event-count">
+                                {{ alert.event_count }}
+                            </td>
+
+                            <td class="alert-window">
+                                {{ alert.window_seconds }}s
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+                                No detection alerts recorded.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="alerts-summary">
+
+                <span>
+                    Showing {{ statistics.recent_alerts | length }}
+                    of {{ statistics.total_alerts }} recorded alerts
+                </span>
+
+                <span>Newest first</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="dashboard-footer">
+
+        <p>ARGUS — Observe. Detect. Analyse.</p>
+
+        <p class="footer-note">
+            Recorded log analysis and batch-generated detection alerts.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+
+    <script src="{{ url_for('static', filename='investigation.js') }}">
+    </script>
+
+    <script src="{{ url_for('static', filename='session-inspection.js') }}"></script>
+    <script src="{{ url_for('static', filename='source-inspection.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='alert-inspection.js') }}"></script>
+    <script src="{{ url_for('static', filename='navigation.js') }}"></script>
+</body>
+
+</html>

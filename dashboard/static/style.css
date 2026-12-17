@@ -1,0 +1,1417 @@
+
+/* ========================================
+   ARGUS — SSH Threat Monitoring Dashboard
+   Observe. Detect. Analyse.
+   ======================================== */
+
+
+/* ========================================
+   1. DESIGN SYSTEM
+   ======================================== */
+
+:root {
+    --background: #1A1F2B;
+    --sidebar-background: #151922;
+    --panel-background: #202A35;
+    --deep-teal: #264653;
+
+    --accent-green: #2A9D8F;
+    --accent-red: #EF4444;
+    --accent-gold: #E9C46A;
+    --accent-orange: #F4A261;
+
+    --text-primary: #FAF3E0;
+    --text-secondary: #9CA3AF;
+    --border-color: #344653;
+
+    --severity-critical: #EF4444;
+    --severity-high: #F4A261;
+    --severity-medium: #E9C46A;
+    --severity-low: #2A9D8F;
+
+    --sidebar-width: 230px;
+
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+
+    --transition: 0.2s ease;
+}
+
+
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+svg {
+    display: block;
+}
+
+::selection {
+    background: var(--accent-red);
+    color: white;
+}
+
+
+/* ========================================
+   2. SIDEBAR AND BRANDING
+   ======================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    background: var(--sidebar-background);
+    border-right: 1px solid var(--border-color);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 16px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 0 28px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-logo {
+    width: 68px;
+    height: 52px;
+
+    color: var(--accent-red);
+
+    filter: drop-shadow(
+        0 0 8px rgba(239, 68, 68, 0.25)
+    );
+}
+
+.brand-name {
+    color: var(--accent-red);
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 28px;
+}
+
+.nav-link {
+    display: block;
+
+    padding: 12px 16px;
+    border-radius: var(--radius-small);
+    border-left: 3px solid transparent;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    background: rgba(42, 157, 143, 0.10);
+    color: var(--text-primary);
+    border-left-color: var(--accent-green);
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+    padding: 20px 12px 4px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-green);
+
+    box-shadow:
+        0 0 8px rgba(42, 157, 143, 0.4);
+}
+
+
+/* ========================================
+   3. HEADER AND DASHBOARD LAYOUT
+   ======================================== */
+
+.dashboard-header {
+    margin-left: var(--sidebar-width);
+    padding: 28px 32px;
+
+    position: relative;
+
+    background: linear-gradient(
+        110deg,
+        var(--sidebar-background),
+        var(--background)
+    );
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h1 {
+    color: var(--accent-red);
+
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.dashboard-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.environment-label {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+
+    padding: 6px 14px;
+
+    background: rgba(42, 157, 143, 0.10);
+    border: 1px solid rgba(42, 157, 143, 0.30);
+    border-radius: 20px;
+
+    color: var(--accent-green);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dashboard-container {
+    margin-left: var(--sidebar-width);
+    padding: 28px 32px;
+
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--spacing-large);
+}
+
+.overview {
+    grid-column: span 12;
+    min-width: 0;
+}
+
+.overview > h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.overview > p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-large);
+
+    padding: 24px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+    scroll-margin-top: 24px;
+}
+
+.panel-header {
+    margin-bottom: 24px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.panel-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+#activity {
+    grid-column: span 8;
+}
+
+#severity {
+    grid-column: span 4;
+}
+
+#detections,
+#sources,
+#usernames {
+    grid-column: span 4;
+}
+
+#alerts {
+    grid-column: span 12;
+}
+
+.dashboard-footer {
+    margin-left: var(--sidebar-width);
+    padding: 24px 32px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 12px;
+}
+
+.footer-note {
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   4. PRIMARY AND SECONDARY METRICS
+   ======================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+
+    min-width: 0;
+    min-height: 160px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        var(--panel-background),
+        rgba(38, 70, 83, 0.35)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-large);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.metric-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--accent-green);
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--accent-green);
+
+    box-shadow:
+        0 8px 24px rgba(42, 157, 143, 0.10);
+}
+
+.metric-label {
+    display: block;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.metric-value {
+    margin: 12px 0 8px;
+
+    color: var(--text-primary);
+
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.metric-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.alert-card {
+    background: linear-gradient(
+        135deg,
+        var(--panel-background),
+        rgba(239, 68, 68, 0.08)
+    );
+}
+
+.alert-card::before {
+    background: var(--accent-red);
+}
+
+.alert-card .metric-value {
+    color: var(--accent-red);
+}
+
+.alert-card:hover {
+    border-color: var(--accent-red);
+
+    box-shadow:
+        0 8px 24px rgba(239, 68, 68, 0.12);
+}
+
+.secondary-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+
+    margin-top: 16px;
+}
+
+.secondary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 16px 20px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.secondary-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.secondary-value {
+    color: var(--text-primary);
+
+    font-size: 22px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   5. ACTIVITY TIMELINE
+   ======================================== */
+
+.chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.legend-dot {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.connections-dot {
+    background: var(--accent-green);
+}
+
+.failures-dot {
+    background: var(--accent-gold);
+}
+
+.alerts-dot {
+    background: var(--accent-red);
+}
+
+.chart-container {
+    width: 100%;
+    min-width: 0;
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 0;
+
+    color: var(--text-secondary);
+}
+
+.chart-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart-container svg circle {
+    cursor: crosshair;
+    transition: r var(--transition);
+}
+
+.chart-container svg circle:hover {
+    r: 6;
+}
+
+.chart-note {
+    margin-top: 16px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   6. SEVERITY DONUT CHART
+   ======================================== */
+
+.severity-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.severity-donut {
+    position: relative;
+
+    width: 190px;
+    max-width: 100%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--severity-critical)
+            0% var(--critical-end),
+
+        var(--severity-high)
+            var(--critical-end) var(--high-end),
+
+        var(--severity-medium)
+            var(--high-end) var(--medium-end),
+
+        var(--severity-low)
+            var(--medium-end) 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-donut {
+    background: var(--border-color);
+}
+
+.donut-center {
+    width: 76%;
+    height: 76%;
+
+    background: var(--panel-background);
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-value {
+    color: var(--text-primary);
+
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.donut-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.severity-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+}
+
+.severity-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.severity-row:last-child {
+    border-bottom: none;
+}
+
+.severity-dot {
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.severity-dot.severity-critical {
+    background: var(--severity-critical);
+}
+
+.severity-dot.severity-high {
+    background: var(--severity-high);
+}
+
+.severity-dot.severity-medium {
+    background: var(--severity-medium);
+}
+
+.severity-dot.severity-low {
+    background: var(--severity-low);
+}
+
+.severity-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.severity-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.severity-percentage {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.severity-count {
+    color: var(--text-primary);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   7. DETECTION RULE DISTRIBUTION
+   ======================================== */
+
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.rule-item {
+    min-width: 0;
+}
+
+.rule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 6px;
+}
+
+.rule-id {
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rule-count {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rule-name {
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.rule-progress-track {
+    width: 100%;
+    height: 8px;
+
+    background: var(--border-color);
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.rule-progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--deep-teal),
+        var(--accent-green)
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+.rule-progress-fill.high-rule {
+    background: linear-gradient(
+        90deg,
+        #C97B45,
+        var(--accent-orange)
+    );
+}
+
+.rule-percentage {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   8. SOURCE IP AND USERNAME ANALYSIS
+   ======================================== */
+
+.source-list,
+.username-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.source-item,
+.username-item {
+    min-width: 0;
+}
+
+.source-header,
+.username-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.source-info,
+.username-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.source-rank,
+.username-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 28px;
+    padding: 4px 6px;
+
+    background: var(--deep-teal);
+    border-radius: 6px;
+
+    color: var(--accent-green);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+.source-address,
+.username-name {
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.source-count,
+.username-count {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    flex-shrink: 0;
+}
+
+.source-count strong,
+.username-count strong {
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.source-count span,
+.username-count span {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.source-progress-track,
+.username-progress-track {
+    width: 100%;
+    height: 8px;
+
+    background: var(--border-color);
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.source-progress-fill,
+.username-progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--deep-teal),
+        var(--accent-green)
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+.username-progress-fill.privileged-user {
+    background: linear-gradient(
+        90deg,
+        #991B1B,
+        var(--accent-red)
+    );
+}
+
+.source-percentage,
+.username-percentage {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Shared Analytical Panel Summaries */
+
+.rule-summary,
+.source-summary,
+.username-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 24px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.rule-summary strong,
+.source-summary strong,
+.username-summary strong {
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.empty-state {
+    padding: 24px 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ========================================
+   9. RECENT ALERTS TABLE
+   ======================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.alerts-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+    text-align: left;
+
+    font-size: 13px;
+}
+
+.alerts-table thead {
+    background: var(--sidebar-background);
+}
+
+.alerts-table th {
+    padding: 14px 16px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.alerts-table td {
+    padding: 16px;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.alerts-table tbody tr {
+    transition: background var(--transition);
+}
+
+.alerts-table tbody tr:hover {
+    background: rgba(42, 157, 143, 0.06);
+}
+
+.alerts-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.alert-timestamp {
+    color: var(--text-secondary);
+
+    font-family: Consolas, monospace;
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+.alert-rule {
+    min-width: 200px;
+}
+
+.alert-rule-id {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-rule-name {
+    display: block;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.severity-badge {
+    display: inline-block;
+
+    min-width: 75px;
+    padding: 5px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    text-align: center;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.severity-badge.severity-critical {
+    color: var(--severity-critical);
+
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.severity-badge.severity-high {
+    color: var(--severity-high);
+
+    background: rgba(244, 162, 97, 0.12);
+    border-color: rgba(244, 162, 97, 0.25);
+}
+
+.severity-badge.severity-medium {
+    color: var(--severity-medium);
+
+    background: rgba(233, 196, 106, 0.12);
+    border-color: rgba(233, 196, 106, 0.25);
+}
+
+.severity-badge.severity-low {
+    color: var(--severity-low);
+
+    background: rgba(42, 157, 143, 0.12);
+    border-color: rgba(42, 157, 143, 0.25);
+}
+
+.alert-source {
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.alert-event-count {
+    color: var(--text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.alert-window {
+    color: var(--text-secondary);
+
+    font-family: Consolas, monospace;
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.alerts-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 16px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/* ========================================
+   10. RESPONSIVE DESIGN
+   ======================================== */
+
+
+/* Smaller Desktop Screens */
+
+@media (max-width: 1440px) {
+
+    :root {
+        --sidebar-width: 210px;
+        --spacing-large: 18px;
+    }
+
+    .dashboard-header,
+    .dashboard-container {
+        padding: 24px;
+    }
+
+    .dashboard-panel {
+        padding: 20px;
+    }
+
+    .metric-card {
+        padding: 20px;
+    }
+
+    .environment-label {
+        right: 24px;
+    }
+}
+
+
+/* Compact Desktop Layout */
+
+@media (max-width: 1200px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #activity {
+        grid-column: span 12;
+    }
+
+    #severity,
+    #detections,
+    #sources,
+    #usernames {
+        grid-column: span 6;
+    }
+}
+
+
+/* Tablet Layout */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        padding: 16px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+
+        overflow-y: visible;
+    }
+
+    .sidebar-brand {
+        flex-direction: row;
+        justify-content: center;
+
+        padding: 8px 0 16px;
+    }
+
+    .brand-logo {
+        width: 42px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 6px;
+        margin-top: 16px;
+    }
+
+    .nav-link {
+        padding: 8px 12px;
+
+        border-left: none;
+        border-bottom: 2px solid transparent;
+
+        font-size: 12px;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+        border-bottom-color: var(--accent-green);
+    }
+
+    .sidebar-footer {
+        justify-content: center;
+
+        margin-top: 16px;
+        padding-top: 12px;
+    }
+
+    .dashboard-header,
+    .dashboard-container,
+    .dashboard-footer {
+        margin-left: 0;
+    }
+}
+
+
+/* Small Tablets and Mobile Screens */
+
+@media (max-width: 768px) {
+
+    .dashboard-header,
+    .dashboard-container {
+        padding: 20px 16px;
+    }
+
+    .dashboard-container {
+        gap: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+    }
+
+    .environment-label {
+        position: static;
+        display: inline-block;
+
+        margin-top: 12px;
+    }
+
+    #activity,
+    #severity,
+    #detections,
+    #sources,
+    #usernames,
+    #alerts {
+        grid-column: span 12;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .secondary-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        min-height: 160px;
+    }
+
+    .chart-legend {
+        gap: 12px;
+    }
+
+    .severity-donut {
+        width: 170px;
+    }
+}
+
+
+/* Narrow Mobile Screens */
+
+@media (max-width: 480px) {
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+        min-height: 130px;
+        padding: 18px;
+    }
+
+    .metric-value {
+        font-size: 34px;
+    }
+
+    .overview > h2 {
+        font-size: 20px;
+    }
+
+    .panel-header h2 {
+        font-size: 16px;
+    }
+
+    .dashboard-panel {
+        padding: 16px;
+    }
+
+    .chart-container {
+        min-height: 120px;
+    }
+
+    .dashboard-footer {
+        padding: 20px 16px;
+    }
+
+    .alerts-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .metric-card:hover {
+        transform: none;
+    }
+
+    .chart-container svg circle:hover {
+        r: 4;
+    }
+}
+
+
+/* ========================================
+   END OF ARGUS STYLESHEET
+   ======================================== */

@@ -1,0 +1,288 @@
+
+/* ========================================
+   ARGUS - Session Investigation
+   ======================================== */
+
+
+/* 1. Session Toolbar */
+
+.session-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.session-status {
+    padding: 6px 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.session-closed {
+    background: rgba(42, 157, 143, 0.1);
+    color: var(--accent-green);
+    border-color: rgba(42, 157, 143, 0.3);
+}
+
+.session-incomplete {
+    background: rgba(233, 196, 106, 0.1);
+    color: var(--accent-gold);
+    border-color: rgba(233, 196, 106, 0.3);
+}
+
+
+/* 2. Session Identity */
+
+.session-identity {
+    padding: 18px;
+    margin-bottom: 20px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.session-id-value {
+    margin-top: 6px;
+
+    color: var(--text-primary);
+
+    font-family: Consolas, monospace;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+
+/* 3. Session Summary Grid */
+
+.session-summary-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.session-summary-card {
+    min-width: 0;
+    padding: 18px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.session-summary-label {
+    display: block;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.session-summary-value {
+    display: block;
+    margin-top: 8px;
+
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 4. Targeted Usernames */
+
+.session-username-panel {
+    padding: 20px;
+    margin-bottom: 28px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.session-section-title {
+    margin: 0 0 16px;
+
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.session-username-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.session-username-chip {
+    max-width: 100%;
+    padding: 6px 12px;
+
+    background: rgba(233, 196, 106, 0.08);
+    color: var(--accent-gold);
+
+    border: 1px solid rgba(233, 196, 106, 0.25);
+    border-radius: 20px;
+
+    font-family: Consolas, monospace;
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 5. Session Event Timeline */
+
+.session-timeline {
+    position: relative;
+
+    padding: 22px;
+
+    background: var(--panel-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.session-timeline-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+
+    align-items: start;
+    gap: 16px;
+
+    padding-bottom: 28px;
+}
+
+.session-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.session-timeline-item:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+
+    top: 16px;
+    bottom: 0;
+    left: 7px;
+
+    width: 2px;
+
+    background: var(--border-color);
+}
+
+.session-timeline-marker {
+    position: relative;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: 3px;
+
+    background: var(--text-secondary);
+
+    border: 3px solid var(--panel-background);
+    border-radius: 50%;
+
+    z-index: 1;
+}
+
+.session-timeline-marker.event-connection_received {
+    background: var(--accent-green);
+}
+
+.session-timeline-marker.event-authentication_failed {
+    background: var(--accent-red);
+}
+
+.session-timeline-marker.event-connection_error {
+    background: var(--accent-orange);
+}
+
+.session-timeline-marker.event-connection_closed {
+    background: var(--text-secondary);
+}
+
+
+/* 6. Timeline Event Details */
+
+.session-timeline-details {
+    min-width: 0;
+}
+
+.session-event-name {
+    margin: 0 0 5px;
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.session-event-time {
+    margin: 0 0 6px;
+
+    color: var(--text-secondary);
+
+    font-family: Consolas, monospace;
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+.session-event-description {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 7. Responsive Layout */
+
+@media (max-width: 540px) {
+
+    .session-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .session-summary-card {
+        padding: 14px;
+    }
+
+    .session-timeline {
+        padding: 16px;
+    }
+
+    .session-summary-value {
+        font-size: 15px;
+    }
+}
